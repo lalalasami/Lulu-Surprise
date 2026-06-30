@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Lulu 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffd6e8,#fff3d6,#d9f6ff);
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+padding:25px;
+text-align:center;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+color:#ff4f96;
+font-size:40px;
+}
+
+p{
+font-size:22px;
+max-width:500px;
+color:#555;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff5da2;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+img{
+width:220px;
+border-radius:20px;
+margin:20px;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:float 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="page active">
+<h1>🎁 Happy Birthday Lulu! 🎁</h1>
+<p>Someone has a little surprise for you...</p>
+<button onclick="next()">Open 💖</button>
+</div>
+
+<div class="page">
+<h1>🐱 A Birthday Cat!</h1>
+
+<img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+<p>This kitty came to wish you the happiest birthday ever!</p>
+
+<button onclick="next()">Next ➜</button>
+</div>
+
+<div class="page">
+<h1>🌸 Dear Lulu</h1>
+
+<p>
+You're such a funny, kind and lovely person.
+Thank you for always being yourself.
+We hope this year gives you lots of happiness,
+lots of laughter,
+and LOTS of cats! 🐈💕
+</p>
+
+<button onclick="next()">One More...</button>
+</div>
+
+<div class="page">
+<h1>🎉 HAPPY BIRTHDAY!! 🎉</h1>
+
+<p>
+We hope all your wishes come true.
+
+Thank you for being such an amazing friend.
+
+Never change.
+
+We love you so much. 💖
+
+<br><br>
+
+— Sam & Lee 🫶
+</p>
+
+<button onclick="confetti()">Celebrate!! 🎂</button>
+</div>
+
+<script>
+
+const pages=document.querySelectorAll(".page");
+let current=0;
+
+function next(){
+pages[current].classList.remove("active");
+current++;
+pages[current].classList.add("active");
+}
+
+function confetti(){
+
+alert("🎉 HAPPY BIRTHDAY LULU!! 🎉");
+
+for(let i=0;i<120;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"💖":"🎉";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),8000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html> 
